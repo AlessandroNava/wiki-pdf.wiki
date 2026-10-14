@@ -136,6 +136,6 @@ const outdated = check(ctx);                            // [{ name, reason }]
 | `check(ctx)` | Restituisce le pagine con PDF da rigenerare e il motivo |
 | `listPages(wiki, config)` | Elenca le pagine che avranno un PDF |
 | `DEFAULTS` | Valori di default della configurazione |
-| `LANDSCAPE_MARKER`, `COMPACT_MARKER` | Testo esatto dei [marcatori](./Page-Markers) |
+| `LANDSCAPE_MARKER`, `COMPACT_MARKER`, `DIAGRAMS_ACCENT_MARKER`, `DIAGRAMS_NEUTRAL_MARKER` | Testo esatto dei [marcatori](./Page-Markers) |
 
 Vedi anche: [Primi passi](./Getting-Started) · [Problemi comuni](./Troubleshooting)

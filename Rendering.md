@@ -46,7 +46,7 @@ flowchart LR
 ## Link al PDF nella pagina
 
 - Se la pagina contiene già un link al PDF (in una delle due forme di [`linkStyle`](./Configuration#linkstyle)), viene **aggiornato dov'è**.
-- Altrimenti viene inserito **dopo il titolo `#` iniziale**, anche se il titolo è preceduto da un commento come `<!-- pdf: landscape -->`, con una riga vuota prima e dopo. Se la pagina non inizia con un titolo, va in cima.
+- Altrimenti viene inserito **dopo il titolo `#` iniziale**, anche se il titolo è preceduto da uno o più marcatori come `<!-- pdf: landscape -->`, con una riga vuota prima e dopo. Se la pagina non inizia con un titolo, va in cima.
 - Le terminazioni di riga della pagina (LF o CRLF) vengono mantenute.
 - Il link viene **tolto** dal contenuto stampato: nel PDF non serve.
 - Link e marcatori scritti dentro i blocchi di codice sono ignorati.
@@ -75,7 +75,7 @@ Usato nell'intestazione e nel piè di pagina, scelto in quest'ordine:
 
 ## Schemi Mermaid
 
-- I blocchi ```` ```mermaid ```` vengono disegnati con **Mermaid 10.9.1**, incluso nel pacchetto (non serve internet), nei colori della wiki oppure con il tema grigio `neutral` (vedi [`diagramTheme`](./Configuration#diagramtheme)).
+- I blocchi ```` ```mermaid ```` vengono disegnati con **Mermaid 10.9.1**, incluso nel pacchetto (non serve internet), nei colori della wiki oppure con il tema grigio `neutral`: per tutta la wiki con [`diagramTheme`](./Configuration#diagramtheme), per una singola pagina con i [marcatori `diagrams-accent` / `diagrams-neutral`](./Page-Markers#diagrams-accent-e-diagrams-neutral-colori-degli-schemi).
 - Il generatore **aspetta** la fine del disegno (fino a 30 secondi) prima di stampare.
 - Gli schemi non disegnati, di solito per un errore di sintassi, producono un avviso.
 - Nelle pagine `landscape` gli schemi sono larghi quanto il foglio, con altezza massima [`landscapeDiagramMaxHeight`](./Configuration#landscapediagrammaxheight).

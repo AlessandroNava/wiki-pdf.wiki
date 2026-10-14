@@ -9,6 +9,7 @@ I marcatori sono **commenti HTML** che si scrivono nella pagina della wiki: su G
 - [Elenco dei marcatori](#elenco-dei-marcatori)
 - [landscape: schemi in orizzontale](#landscape-schemi-in-orizzontale)
 - [compact: guide rapide da un foglio](#compact-guide-rapide-da-un-foglio)
+- [diagrams-accent e diagrams-neutral: colori degli schemi](#diagrams-accent-e-diagrams-neutral-colori-degli-schemi)
 - [Regole di scrittura](#regole-di-scrittura)
 
 ---
@@ -19,8 +20,10 @@ I marcatori sono **commenti HTML** che si scrivono nella pagina della wiki: su G
 |---|---|---|
 | `<!-- pdf: landscape -->` | A4 **orizzontale**, schemi a tutta larghezza | Pagine con un flusso o uno schema Mermaid |
 | `<!-- pdf: compact -->` | Testo e spaziature ridotti, separatori nascosti | Guide rapide da stampare su **un foglio** |
+| `<!-- pdf: diagrams-accent -->` | Schemi Mermaid **nei colori della wiki** in questa pagina | Uno schema da mettere in evidenza in una wiki con schemi grigi |
+| `<!-- pdf: diagrams-neutral -->` | Schemi Mermaid **grigi** in questa pagina | Schemi tecnici o di riferimento in una wiki con schemi colorati |
 
-I due marcatori si possono usare insieme.
+I marcatori si possono combinare (es. `landscape` con `diagrams-neutral`), uno per riga. `diagrams-accent` e `diagrams-neutral` sono da v1.2.0.
 
 ---
 
@@ -65,10 +68,40 @@ Effetti nel PDF:
 
 ---
 
+## diagrams-accent e diagrams-neutral: colori degli schemi
+
+Il colore degli schemi Mermaid si sceglie per **tutta la wiki** con [`diagramTheme`](./Configuration#diagramtheme) e si può cambiare **pagina per pagina** con questi due marcatori:
+
+| Marcatore | Schemi della pagina |
+|---|---|
+| *(nessuno)* | Come `diagramTheme` della configurazione (default: colori della wiki) |
+| `<!-- pdf: diagrams-accent -->` | Colori della wiki: riquadri in `accentSoft` con bordo `accent` |
+| `<!-- pdf: diagrams-neutral -->` | Grigi, tema `neutral` di Mermaid |
+
+Esempio: una wiki con gli schemi colorati, in cui una pagina di riferimento li vuole grigi.
+
+````markdown
+<!-- pdf: landscape -->
+<!-- pdf: diagrams-neutral -->
+# Flusso: architettura dei server
+
+```mermaid
+flowchart LR
+    A["Client"] --> B["Server"] --> C["Database"]
+```
+````
+
+Il marcatore vale per **tutti gli schemi** della pagina. Se una pagina contiene entrambi i marcatori, vale `diagramTheme` della configurazione e il comando avvisa con `⚠ marcatori diagrams-accent e diagrams-neutral insieme`.
+
+> 💡 **Suggerimento**  
+> Per scegliere: lascia `diagramTheme` sul valore usato dalla maggior parte delle pagine e metti il marcatore solo nelle eccezioni.
+
+---
+
 ## Regole di scrittura
 
-- Il marcatore va su una **riga a sé**, scritto esattamente come sopra (spazi compresi); di solito nella **prima riga**, prima del titolo `#`.
-- Il generatore inserisce il link al PDF **dopo il titolo** anche se il titolo è preceduto da un marcatore.
+- Ogni marcatore va su una **riga a sé**, scritto esattamente come sopra (spazi compresi); di solito nelle **prime righe**, prima del titolo `#`. Più marcatori vanno su righe consecutive.
+- Il generatore inserisce il link al PDF **dopo il titolo** anche se il titolo è preceduto da uno o più marcatori.
 - I marcatori scritti **dentro un blocco di codice** (come gli esempi di questa pagina) sono ignorati: la documentazione può mostrarli senza attivarli.
 
 Vedi anche: [Come viene creato il PDF](./Rendering) · [Configurazione](./Configuration)

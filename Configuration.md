@@ -132,6 +132,8 @@ Con la sintassi GitHub, nel PDF `[!NOTE]` viene sostituito dall'etichetta nella 
 | `"accent"` | Gli schemi Mermaid usano i colori della wiki: riquadri in `accentSoft` con bordo `accent`, testo e frecce grigio scuro, stesso carattere del testo. |
 | `"neutral"` | Tema grigio standard di Mermaid (aspetto della v1.0.0). |
 
+È la scelta per **tutta la wiki**. Una singola pagina può fare eccezione con i marcatori `<!-- pdf: diagrams-accent -->` o `<!-- pdf: diagrams-neutral -->` (da v1.2.0): vedi [Marcatori nelle pagine](./Page-Markers#diagrams-accent-e-diagrams-neutral-colori-degli-schemi).
+
 ### dateSource
 
 Data mostrata nel piè di pagina:

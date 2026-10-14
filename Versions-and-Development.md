@@ -16,6 +16,7 @@
 
 | Versione | Data | Novità |
 |---|---|---|
+| `v1.2.0` | 14/10/2026 | Marcatori `<!-- pdf: diagrams-accent -->` e `<!-- pdf: diagrams-neutral -->` per scegliere il colore degli schemi pagina per pagina. Correzione: link al PDF inserito dopo il titolo anche con più marcatori prima del titolo. |
 | `v1.1.0` | 14/10/2026 | Grafica dei PDF: carattere Inter incorporato (`font`), riquadri colorati per tipo anche con la sintassi `> [!NOTE]` (`callouts`), schemi Mermaid nei colori della wiki (`diagramTheme`), data dell'ultimo commit della pagina (`dateSource`), segnalibri e PDF accessibile (`outline`), sillabazione e controllo delle righe isolate. Stesso numero di pagine della v1.0.0 sulle wiki di prova. |
 | `v1.0.0` | 14/10/2026 | Prima versione pubblica. Comando `wiki-pdf build\|check`, configurazione validata con schema JSON, chiavi `wikiRoot`, `outDir`, `locale`. |
 
