@@ -198,6 +198,13 @@ git add -A && git commit -m "…" && git push
 | Niente PDF per alcune pagine | `"exclude": ["Indice", "Bozze"]` | [Configurazione](./Configuration#exclude) |
 | Uno **schema** in A4 orizzontale | `<!-- pdf: landscape -->` in prima riga della pagina | [Marcatori](./Page-Markers) |
 | Una **guida rapida** da un foglio | `<!-- pdf: compact -->` in prima riga della pagina | [Marcatori](./Page-Markers) |
+| Gli **schemi grigi** in tutta la wiki | `"diagramTheme": "neutral"` | [Configurazione](./Configuration#diagramtheme) |
+| Schemi grigi (o colorati) **in una sola pagina** | `<!-- pdf: diagrams-neutral -->` (o `diagrams-accent`) prima del titolo | [Marcatori](./Page-Markers#diagrams-accent-e-diagrams-neutral-colori-degli-schemi) |
+| Un **riquadro colorato** (nota, attenzione…) | Inizia la citazione con un'emoji (`> ⚠️ **Attenzione**`) o con `> [!WARNING]` | [Marcatori › Riquadri colorati](./Page-Markers#riquadri-colorati) |
+| Tutti i riquadri nel colore della wiki | `"callouts": false` | [Configurazione](./Configuration#callouts) |
+| Il **carattere di sistema** invece di Inter | `"font": "system"` | [Configurazione](./Configuration#font) |
+| Nel piè di pagina la **data di generazione** | `"dateSource": "build"` | [Configurazione](./Configuration#datesource) |
+| PDF più leggeri, **senza segnalibri** | `"outline": false` | [Configurazione](./Configuration#outline) |
 | PDF aggiornati in automatico | Workflow GitHub Actions | [GitHub Actions](./GitHub-Actions) |
 
 Esempi di configurazione completa: [Configurazione › Esempi](./Configuration#esempi).

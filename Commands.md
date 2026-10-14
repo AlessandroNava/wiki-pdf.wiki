@@ -53,6 +53,7 @@ Output:
 | `⚠ nessun token GitHub: …` | Immagini `user-attachments` senza token per scaricarle |
 | `⚠ download fallito (404): …` | Il token non vede l'immagine allegata |
 | `⚠ pagina "X" non trovata o esclusa …` | Nome di pagina errato o presente in `exclude` |
+| `⚠ marcatori diagrams-accent e diagrams-neutral insieme: …` | La pagina contiene entrambi i marcatori del colore degli schemi: vale `diagramTheme` della configurazione |
 
 > ⚠️ **Attenzione**  
 > `build` **modifica le pagine** (aggiunge o aggiorna il link al PDF) e **riscrive tutti i PDF generati**: Chrome non produce file identici byte per byte, quindi anche i PDF di pagine non cambiate risultano modificati. Per rigenerare solo il necessario usa prima `check`.

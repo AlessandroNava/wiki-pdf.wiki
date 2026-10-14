@@ -37,6 +37,12 @@
 | Lo schema landscape finisce in seconda pagina | Schema troppo alto | Riduci [`landscapeDiagramMaxHeight`](./Configuration#landscapediagrammaxheight). |
 | Tutti i PDF risultano modificati dopo `build` | Chrome non crea file identici byte per byte | Normale. Per rigenerare solo il necessario usa `npm run check`. |
 | Emoji come quadratini (Linux) | Manca il font delle emoji | Installa `fonts-noto-color-emoji`. |
+| `⚠ marcatori diagrams-accent e diagrams-neutral insieme` | La pagina contiene entrambi i marcatori | Lasciane uno solo. Vedi [Marcatori](./Page-Markers#diagrams-accent-e-diagrams-neutral-colori-degli-schemi). |
+| Un riquadro resta nel colore della wiki | L'emoji iniziale non indica un tipo (es. ⚡), oppure `[!NOTE]` non è all'inizio della citazione | Usa una delle emoji o delle parole elencate in [Riquadri colorati](./Page-Markers#riquadri-colorati). |
+| Nel PDF compare `[!NOTE]` invece di **Nota** | `"callouts": false` nella configurazione | Togli la chiave o imposta `true`. |
+| Gli schemi sono grigi (o colorati) senza volerlo | `diagramTheme` della configurazione, oppure un marcatore `diagrams-*` nella pagina | Controlla [`diagramTheme`](./Configuration#diagramtheme) e le prime righe della pagina. |
+| I PDF sono più grandi di prima (v1.1.0) | Il carattere Inter è incorporato nel PDF (circa 150 KB) | Normale; con `"font": "system"` tornano come prima. |
+| Il numero di pagine cambia tra Windows e Linux | `"font": "system"` usa caratteri diversi su ogni sistema | Usa `"font": "bundled"` (default). |
 
 ---
 

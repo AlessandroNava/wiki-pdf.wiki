@@ -10,6 +10,7 @@ I marcatori sono **commenti HTML** che si scrivono nella pagina della wiki: su G
 - [landscape: schemi in orizzontale](#landscape-schemi-in-orizzontale)
 - [compact: guide rapide da un foglio](#compact-guide-rapide-da-un-foglio)
 - [diagrams-accent e diagrams-neutral: colori degli schemi](#diagrams-accent-e-diagrams-neutral-colori-degli-schemi)
+- [Riquadri colorati](#riquadri-colorati)
 - [Regole di scrittura](#regole-di-scrittura)
 
 ---
@@ -95,6 +96,38 @@ Il marcatore vale per **tutti gli schemi** della pagina. Se una pagina contiene 
 
 > 💡 **Suggerimento**  
 > Per scegliere: lascia `diagramTheme` sul valore usato dalla maggior parte delle pagine e metti il marcatore solo nelle eccezioni.
+
+---
+
+## Riquadri colorati
+
+Non servono marcatori: i riquadri (le citazioni che iniziano con `>`) vengono **colorati per tipo** in base a come iniziano. Si può scrivere in due modi, e su GitHub restano normali citazioni.
+
+**Con un'emoji iniziale** (consigliato: si legge bene anche nella wiki):
+
+```markdown
+> ⚠️ **Attenzione**  
+> Prima di cancellare un deposito controlla che sia vuoto.
+```
+
+**Con la sintassi degli avvisi di GitHub** (su GitHub diventa un avviso con icona):
+
+```markdown
+> [!WARNING]
+> Prima di cancellare un deposito controlla che sia vuoto.
+```
+
+Nel PDF `[!WARNING]` viene sostituito dall'etichetta nella lingua di [`locale`](./Configuration#locale) (es. **Attenzione**).
+
+| Tipo | Emoji iniziale | Sintassi GitHub | Colore nel PDF |
+|---|---|---|---|
+| Nota | ℹ️ | `> [!NOTE]` | 🔵 blu |
+| Suggerimento | 💡 | `> [!TIP]` | 🟢 verde |
+| Importante | ❗ 📌 | `> [!IMPORTANT]` | 🟣 viola |
+| Attenzione | ⚠️ 🚧 | `> [!WARNING]` | 🟡 giallo |
+| Cautela | ⛔ 🛑 🚫 | `> [!CAUTION]` | 🔴 rosso |
+
+I riquadri che iniziano in un altro modo (es. `> ⚡ **Guide rapide**`) restano nei colori della wiki ([`accent` / `accentSoft`](./Configuration#accent-e-accentsoft)). Per avere tutti i riquadri nei colori della wiki: [`"callouts": false`](./Configuration#callouts).
 
 ---
 

@@ -14,14 +14,30 @@ Funziona con la wiki di **qualsiasi repository GitHub**: ogni wiki contiene solt
 | | Pagina | Contenuto |
 |:---:|---|---|
 | 🚀 | [Primi passi](./Getting-Started) | Aggiungere wiki-pdf alla wiki del tuo repository, passo per passo |
-| ⚙️ | [Configurazione](./Configuration) | Tutte le chiavi di `wiki.config.json`, con valori ammessi ed esempi |
-| 🏷️ | [Marcatori nelle pagine](./Page-Markers) | PDF orizzontali per gli schemi, PDF da un foglio per le guide rapide |
+| ⚙️ | [Configurazione](./Configuration) | Tutte le chiavi di `wiki.config.json`: colori, logo, carattere, riquadri, schemi, data, segnalibri, con esempi |
+| 🏷️ | [Marcatori nelle pagine](./Page-Markers) | PDF orizzontali per gli schemi, PDF da un foglio per le guide rapide, colore degli schemi pagina per pagina, riquadri colorati |
 | ⌨️ | [Comandi](./Commands) | `build`, `check`, opzioni, variabili d'ambiente, codici di uscita, uso da codice |
 | 🧩 | [Come viene creato il PDF](./Rendering) | Pagine considerate, link, titolo, Markdown, schemi, immagini, impaginazione |
 | 🤖 | [GitHub Actions](./GitHub-Actions) | Rigenerare i PDF in automatico a ogni modifica della wiki |
 | 📦 | [Versioni e sviluppo](./Versions-and-Development) | Tag, aggiornamento di una wiki, modifiche al generatore |
 | ❓ | [Problemi comuni](./Troubleshooting) | Messaggi di errore e soluzioni |
 | ⚖️ | [Licenza](./License) | Cosa puoi fare con wiki-pdf (licenza MIT) |
+
+---
+
+## ✨ Cosa trovi nei PDF
+
+| | Elemento | Dettagli |
+|:---:|---|---|
+| 🏷️ | **Intestazione** con logo, nome della wiki e titolo della pagina | [`label`](./Configuration#label), [`logo`](./Configuration#logo) |
+| 📅 | **Piè di pagina** con la data dell'ultima modifica della pagina e il numero di pagina | [`dateSource`](./Configuration#datesource) |
+| 🔤 | **Carattere Inter** incluso, sillabazione italiana, niente righe isolate | [`font`](./Configuration#font) |
+| 🎨 | **Colori del progetto** su titoli, riquadri e tabelle | [`accent` / `accentSoft`](./Configuration#accent-e-accentsoft) |
+| 🟦 | **Riquadri colorati per tipo**: nota, suggerimento, importante, attenzione, cautela | [`callouts`](./Configuration#callouts), [come scriverli](./Page-Markers#riquadri-colorati) |
+| 📊 | **Schemi Mermaid** nei colori della wiki o grigi, per tutta la wiki o pagina per pagina | [`diagramTheme`](./Configuration#diagramtheme), [marcatori](./Page-Markers#diagrams-accent-e-diagrams-neutral-colori-degli-schemi) |
+| ↔️ | **Pagine orizzontali** per i flussi e **guide rapide da un foglio** | [Marcatori](./Page-Markers) |
+| 🔖 | **Segnalibri** dei titoli nel lettore PDF e PDF accessibile | [`outline`](./Configuration#outline) |
+| 🔗 | **Link** tra le pagine cliccabili, verso la wiki online | [Come viene creato il PDF](./Rendering#markdown-e-link) |
 
 ---
 
