@@ -75,7 +75,7 @@ Usato nell'intestazione e nel piè di pagina, scelto in quest'ordine:
 
 ## Schemi Mermaid
 
-- I blocchi ```` ```mermaid ```` vengono disegnati con **Mermaid 10.9.1**, incluso nel pacchetto (non serve internet), tema `neutral`.
+- I blocchi ```` ```mermaid ```` vengono disegnati con **Mermaid 10.9.1**, incluso nel pacchetto (non serve internet), nei colori della wiki oppure con il tema grigio `neutral` (vedi [`diagramTheme`](./Configuration#diagramtheme)).
 - Il generatore **aspetta** la fine del disegno (fino a 30 secondi) prima di stampare.
 - Gli schemi non disegnati, di solito per un errore di sintassi, producono un avviso.
 - Nelle pagine `landscape` gli schemi sono larghi quanto il foglio, con altezza massima [`landscapeDiagramMaxHeight`](./Configuration#landscapediagrammaxheight).
@@ -101,9 +101,12 @@ Usato nell'intestazione e nel piè di pagina, scelto in quest'ordine:
 |---|---|
 | **Formato** | A4 verticale (orizzontale con `landscape`), margini 22 / 16 / 20 / 16 mm, sfondi stampati |
 | **Intestazione** | Logo, [`label`](./Configuration#label) e titolo della pagina, con linea nel colore [`accent`](./Configuration#accent-e-accentsoft) |
-| **Piè di pagina** | `label · titolo · data` a sinistra, `Pagina N di M` a destra |
-| **Testo** | Segoe UI 10,5 pt (con alternative per Linux e macOS); più piccolo con `compact` |
-| **Interruzioni di pagina** | Evitate dentro righe di tabella, immagini, riquadri e schemi; un titolo non resta da solo in fondo alla pagina |
+| **Piè di pagina** | `label · titolo · data` a sinistra, `Pagina N di M` a destra. La data è quella dell'ultimo commit della pagina (vedi [`dateSource`](./Configuration#datesource)) |
+| **Testo** | Inter 10,5 pt incorporato nel PDF, oppure i caratteri di sistema (vedi [`font`](./Configuration#font)); più piccolo con `compact` |
+| **Riquadri** | Colorati per tipo: nota, suggerimento, importante, attenzione, cautela (vedi [`callouts`](./Configuration#callouts)) |
+| **Tipografia** | Sillabazione nella lingua di [`locale`](./Configuration#locale) (non nei titoli, nelle tabelle e nel codice); almeno 3 righe di un paragrafo in fondo e in cima alla pagina |
+| **Interruzioni di pagina** | Evitate dentro righe di tabella, immagini, riquadri e schemi; un titolo non resta da solo in fondo alla pagina; l'intestazione delle tabelle si ripete nella pagina successiva |
+| **Segnalibri** | Indice cliccabile dei titoli nel pannello laterale del lettore PDF e PDF accessibile (*tagged*), vedi [`outline`](./Configuration#outline) |
 | **Stile** | `src/style.css` del pacchetto, con i colori della configurazione |
 
 ---

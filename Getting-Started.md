@@ -64,7 +64,7 @@ Crea la cartella `tools/pdf` e, al suo interno, il file **`package.json`**. Puoi
     "check": "wiki-pdf check"
   },
   "dependencies": {
-    "wiki-pdf": "github:AlessandroNava/wiki-pdf#v1.0.0"
+    "wiki-pdf": "github:AlessandroNava/wiki-pdf#v1.1.0"
   }
 }
 ```
@@ -73,7 +73,7 @@ Crea la cartella `tools/pdf` e, al suo interno, il file **`package.json`**. Puoi
 |---|---|
 | `"build"` / `"check"` | Abilitano i comandi `npm run build` e `npm run check`. |
 | `github:AlessandroNava/wiki-pdf` | Dove npm scarica il generatore (questo repository, pubblico). |
-| `#v1.0.0` | **Versione** del generatore. Usa l'ultima in [Versioni e sviluppo](./Versions-and-Development). |
+| `#v1.1.0` | **Versione** del generatore. Usa l'ultima in [Versioni e sviluppo](./Versions-and-Development). |
 
 ---
 

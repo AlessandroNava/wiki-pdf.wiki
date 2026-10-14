@@ -30,7 +30,14 @@ Tutto ciò che distingue una wiki dall'altra sta in `tools/pdf/wiki.config.json`
 | [`exclude`](#exclude) | elenco di nomi | `[]` | |
 | [`outDir`](#outdir) | percorso | `"pdf"` | |
 | [`locale`](#locale) | codice lingua | `"it-IT"` | |
+| [`font`](#font) | `"bundled"` o `"system"` | `"bundled"` | |
+| [`callouts`](#callouts) | `true` / `false` | `true` | |
+| [`diagramTheme`](#diagramtheme) | `"accent"` o `"neutral"` | `"accent"` | |
+| [`dateSource`](#datesource) | `"git"` o `"build"` | `"git"` | |
+| [`outline`](#outline) | `true` / `false` | `true` | |
 | `$schema` | percorso | — | |
+
+Le chiavi da `font` a `outline` sono disponibili da **v1.1.0**.
 
 ---
 
@@ -93,7 +100,50 @@ Cartella dei PDF, relativa alla wiki. Determina anche il percorso scritto nel li
 
 ### locale
 
-Lingua usata per la data nel piè di pagina e per l'attributo `lang` della pagina, es. `"it-IT"` o `"en-GB"`.
+Lingua usata per la data nel piè di pagina, per l'attributo `lang` della pagina (da cui dipende la **sillabazione**) e per le etichette dei riquadri, es. `"it-IT"` o `"en-GB"`. Le etichette sono in italiano per `it`, in inglese per tutte le altre lingue.
+
+### font
+
+| Valore | Effetto |
+|---|---|
+| `"bundled"` | Usa il carattere **Inter** (licenza OFL), incluso nel pacchetto e incorporato nel PDF: lo stesso aspetto su Windows, Linux (anche GitHub Actions) e macOS, senza installare nulla. |
+| `"system"` | Usa i caratteri installati: Segoe UI su Windows, il carattere di sistema altrove. Il numero di pagine può cambiare da un sistema all'altro. |
+
+Le emoji e i pochi simboli che Inter non contiene (es. `→`) usano comunque i caratteri di sistema.
+
+### callouts
+
+Con `true` i riquadri (le citazioni `>`) sono **colorati per tipo**, con i colori degli avvisi di GitHub. Il tipo si riconosce dall'emoji iniziale o dalla sintassi degli avvisi di GitHub:
+
+| Tipo | Emoji iniziale | Sintassi GitHub | Colore |
+|---|---|---|---|
+| Nota | ℹ️ | `> [!NOTE]` | 🔵 blu |
+| Suggerimento | 💡 | `> [!TIP]` | 🟢 verde |
+| Importante | ❗ 📌 | `> [!IMPORTANT]` | 🟣 viola |
+| Attenzione | ⚠️ 🚧 | `> [!WARNING]` | 🟡 giallo |
+| Cautela | ⛔ 🛑 🚫 | `> [!CAUTION]` | 🔴 rosso |
+
+Con la sintassi GitHub, nel PDF `[!NOTE]` viene sostituito dall'etichetta nella lingua di `locale` (es. **Nota**). I riquadri senza un tipo riconosciuto restano nei colori `accent` / `accentSoft`. Con `false` tutti i riquadri usano i colori della wiki.
+
+### diagramTheme
+
+| Valore | Effetto |
+|---|---|
+| `"accent"` | Gli schemi Mermaid usano i colori della wiki: riquadri in `accentSoft` con bordo `accent`, testo e frecce grigio scuro, stesso carattere del testo. |
+| `"neutral"` | Tema grigio standard di Mermaid (aspetto della v1.0.0). |
+
+### dateSource
+
+Data mostrata nel piè di pagina:
+
+| Valore | Data |
+|---|---|
+| `"git"` | **Ultimo commit** della pagina: dice quanto è aggiornato il contenuto. Se la pagina ha modifiche non ancora committate (o la wiki non è un repository Git) si usa la data di oggi. |
+| `"build"` | Data di generazione del PDF (comportamento della v1.0.0). |
+
+### outline
+
+Con `true` il PDF contiene i **segnalibri** dei titoli `##`, `###`, … (l'indice cliccabile nel pannello laterale del lettore PDF) e la **struttura per l'accessibilità** (PDF *tagged*), utile ai lettori di schermo. Con `false` i PDF sono un po' più leggeri.
 
 ---
 
@@ -155,6 +205,8 @@ All'avvio vengono verificati, e segnalati tutti insieme:
 | Colori esadecimali | `"accent" deve essere un colore esadecimale (es. #0969da)` |
 | Misura CSS valida | `"landscapeDiagramMaxHeight" deve essere una misura CSS (es. 75mm)` |
 | `exclude` elenco di testi | `"exclude" deve essere un elenco di nomi di pagina` |
+| `font`, `diagramTheme`, `dateSource` tra i valori ammessi | `"font" deve essere uno tra: bundled, system` |
+| `callouts`, `outline` vero o falso | `"outline" deve essere true o false` |
 | Cartella della wiki esistente | `Cartella della wiki non trovata: … (wikiRoot = "…")` |
 | Logo esistente | `Logo non trovato: …` |
 
